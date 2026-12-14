@@ -1,0 +1,93 @@
+{
+  "source": "https://github.com/lefttosolve2/open-math-agents/blob/7ce5ed01e7b1981f335f00b3f960deda6ea85c23/statements/oeis-a225551.lean",
+  "reference": {
+    "rules": true,
+    "diameter": true,
+    "reference": "d4b11760f5ed128cb622fa4058ea014c19261d4d97c74fb7850b8ddd3361db01"
+  },
+  "compiler": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "exact": {
+    "id": "20261214T053917.907545Z-exact-349224",
+    "seconds": 1268.35,
+    "fresh_modules": 148,
+    "theorems": {
+      "KQKLab.Matrix.boundary": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KQKLab.Matrix.solved": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KQKLab.Result.summitGame": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KQKLab.Push.force": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KQKLab.Result.allStarts": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KQKLab.Result.sharp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KQKLab.Result.greatest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KQKLab.Result.diameter": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KQKLab.Result.on75": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OMA.S_oeis_a225551.main": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "alignment": {
+    "id": "20261214T060034.162280Z-alignment-a5b971",
+    "theorems": {
+      "OriginalSpec.sameRules": [
+        "propext"
+      ],
+      "OriginalSpec.sameWin": [
+        "Quot.sound",
+        "propext"
+      ],
+      "OriginalSpec.sameValue": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OriginalSpec.main": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "OMA.solution": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  }
+}
