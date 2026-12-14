@@ -1,0 +1,25 @@
+{
+  "changes": {
+    "JXEdgeData": {
+      "standard": "ca764cec295218de3d2189d13357302d2ae2478627cbd7d22c241ebd39f3aaab",
+      "light": "9a79224a6747b59d888b882930640943db5dfdf18ba6260df3e27449a20d8360",
+      "before": 10760050,
+      "after": 2386
+    },
+    "JXFlowData": {
+      "standard": "5a86a0775765658c8a39a199c1b62e2f230036cd3b0d9945ce6880b42f1aafcf",
+      "light": "91a6233bfd0d89eb3021f7dc9a6f9a80cc3750badee2bee89c03e8c5e82858ff",
+      "before": 236608,
+      "after": 18
+    },
+    "FXData": {
+      "standard": "410439e2d903a92e7182e001f634a0050069b9afb23bf6054268998139a42e2a",
+      "light": "5c9b3a9dfd606b65c4b4fa71781297414bf13a5ae53f1e0786d1e61116c7ad14",
+      "before": 959325,
+      "after": 20871
+    }
+  },
+  "bytes148": 504522,
+  "bytes150": 511476,
+  "bytesAll": 511476
+}

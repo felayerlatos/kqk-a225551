@@ -1,6 +1,6 @@
 import RXBeam
 import RXLens
-import PXHot
+import PXHotAsk
 open OMA.S_oeis_a225551 OMA.S_oeis_a225551.Shared
 open KCentral (Pt Far sm)
 open KQKLab.Local KQKLab.Tile KQKLab.Launch

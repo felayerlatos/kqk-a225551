@@ -11,6 +11,7 @@ MATHLIB = '0df444a360eaa60ab8c11dca51a86af692955474'
 ALLOWED = {'propext','Classical.choice','Quot.sound'}
 EXACT = 'OMA.S_oeis_a225551.main'
 BIND = 'OMA.solution'
+ROOK_RULES = 'e8b42fdcb78929bf9b4f3a34be6d6de17cfb649938504ca81d1e8f7f010525e9'
 
 def digest(path):
     with path.open('rb') as f:
@@ -39,7 +40,23 @@ def inspect():
             'The proved statement does not match the problem text')
     plan=read(HERE/'order.json')
     names=plan['modules']
-    require(names[-3:]==['NXCheck','OriginalSpec','StatementAudit'], 'Wrong final checks')
+    require(names[-3:]==['NXCheck','OriginalSpec','StatementAudit'], 'Wrong principal checks')
+    require(set(plan['audit'])<=set(names),'Missing supplemental checks')
+    extras=read(HERE/'reference/extra.json') if (HERE/'reference/extra.json').exists() else {}
+    for entry in extras.values():
+        modules=entry['modules']
+        require(list(entry['theorems'])==plan['audit'][entry['entry']] and
+                entry['entry']==modules[-1] and set(modules)<=set(names) and
+                len(set(modules))==len(modules),'Supplement mismatch')
+    if 'rook25' in extras:
+        record=read(HERE/'reference/rook-rules.json')
+        text=(HERE/'src/RQRules.lean').read_text(encoding='utf8')
+        rules=text[text.index('namespace OMA.S_oeis_a225552'):text.index('end OMA.S_oeis_a225552')]
+        rules=''.join(re.sub(r'/-.*?-/','',rules,flags=re.S).split())
+        require(record['sha256']==ROOK_RULES==hashlib.sha256(rules.encode('utf8')).hexdigest()
+                and record['chars']==len(rules)==944,'Different rook definitions')
+        require('KQKLab.Rook.rook25' in plan['audit']['RQCheck'],'Missing single rook case')
+    plan['extras']=extras
     require(len(names)==len(set(names)) and set(names)=={p.stem for p in (HERE/'src').glob('*.lean')},
             'Unexpected or missing Lean source')
     for m in names:
@@ -72,11 +89,19 @@ def main():
         help='read-only dependency project holding lake-manifest.json and .lake/packages')
     parser.add_argument('--lean',type=Path,help='path to the Lean 4.33.1 executable')
     parser.add_argument('--build',type=Path,help='a NEW directory to create for outputs (default: unique temporary directory)')
-    parser.add_argument('--threads',type=int,default=3)
+    parser.add_argument('--threads',type=int,default=3,help='Lean concurrency per module; board reductions capped at 3')
     parser.add_argument('--check-files',action='store_true',help='hash, statement and syntax checks only, no proof replay')
     parser.add_argument('--fresh',action='store_true',help='also replay NXCheck and imports via leanchecker --fresh')
+    parser.add_argument('--only',help='replay just one optional result and its imports, e.g. rook25')
     args=parser.parse_args()
     plan=inspect()
+    if args.only:
+        if args.fresh or args.only not in plan['extras']:
+            parser.error('--only needs an included supplemental target and no --fresh')
+        selected=plan['extras'][args.only]
+        plan['modules']=selected['modules']
+        plan['audit']={selected['entry']:list(selected['theorems'])}
+        print('Isolated target:',args.only,'with',len(plan['modules']),'modules.',flush=True)
     if args.check_files:
         print('No Lean proof checked in this mode.')
         return
@@ -107,7 +132,7 @@ def main():
     require('version 4.33.1,' in version,version)
     lib=(Path(ask('--print-prefix'))/'lib/lean').resolve()
     print(version,flush=True)
-    report=dict(compiler=version,mathlib=MATHLIB,modules=[],theorems={})
+    report=dict(compiler=version,mathlib=MATHLIB,scope=args.only or 'full',modules=[],theorems={})
     start=time.monotonic()
     built=set()
     for i,name in enumerate(plan['modules'],1):
@@ -122,9 +147,10 @@ def main():
                     'Unexpected import: '+str(p))
         target=build/(name+'.olean')
         t=time.monotonic()
+        jobs=min(3,args.threads) if name.startswith(('HX','OXLayer','OXSmall','ZX','RQ')) else args.threads
         with log.open('xb') as stream:
-            rc=subprocess.run([lean,'-j',str(args.threads),'-o',str(target),source.name],
-                env=env,cwd=src,stdout=stream,stderr=subprocess.STDOUT).returncode
+            rc=subprocess.run([lean,'-j',str(jobs),'-o',str(target),source.name],
+                env=dict(env,LEAN_NUM_THREADS=str(jobs)),cwd=src,stdout=stream,stderr=subprocess.STDOUT).returncode
         seconds=round(time.monotonic()-t,3)
         body=log.read_text(encoding='utf8',errors='replace')
         require(rc==0 and target.exists() and digest(source)==before,'Failed: '+str(log)+'\n'+body[-1200:])
@@ -133,7 +159,7 @@ def main():
         if name in plan['audit']:
             report['theorems'].update(check_axioms(body,plan['audit'][name]))
         built.add(target)
-        report['modules'].append(dict(name=name,seconds=seconds,source=before,log=digest(log),code=rc))
+        report['modules'].append(dict(name=name,threads=jobs,seconds=seconds,source=before,log=digest(log),code=rc))
         print(f'[{i}/{len(plan["modules"])}] {name}  {seconds}s',flush=True)
     if args.fresh:
         tool=lib.parent.parent/'bin'/('leanchecker.exe' if os.name=='nt' else 'leanchecker')
@@ -145,7 +171,11 @@ def main():
     report['seconds']=round(time.monotonic()-start,3)
     result=build/'verified.json'
     result.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
-    print('OK:',EXACT,report['theorems'][EXACT],'\nOK:',BIND,report['theorems'][BIND])
+    if args.only:
+        print('OK:',args.only,selected['entry'])
+    else:
+        print('OK:',EXACT,report['theorems'][EXACT],'\nOK:',BIND,report['theorems'][BIND])
+    print(len(report['modules']),'modules,',len(report['theorems']),'signatures and axiom reports checked.')
     print('Saved:',result)
 
 if __name__=='__main__':

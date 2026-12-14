@@ -1,4 +1,5 @@
 import RXColdSpec
+import MWColdWindows
 
 open OMA.S_oeis_a225551 OMA.S_oeis_a225551.Shared
 open KCentral (Pt sm Far depth placed nextStart black Seats)

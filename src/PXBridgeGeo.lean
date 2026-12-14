@@ -1,10 +1,9 @@
 import PXSeat
-import MWReduction
+import MWPlay
 import MWLaunchWin
 
 open OMA.S_oeis_a225551 OMA.S_oeis_a225551.Shared
 open KCentral (Pt sm Far depth placed nextStart black)
-open KQKLab.Cold (Safe Pair InCold)
 open KQKLab.Local KQKLab.Tile KQKLab.Play
 namespace KQKLab.Launch
 set_option maxHeartbeats 700000
@@ -105,11 +104,5 @@ theorem waitFacts {s m z : ℕ} {b q : Pt} (hs : 8 ≤ s)
   · simp [Dock,phase,Prod.ext_iff] at d
     simp [berth,phase,Prod.ext_iff,rel,DefenseLine]; omega
   · exact seatFacts a
-
-theorem safeRegular {n s z : ℕ} {q b : Pt} (hz : 2 ≤ z) (on : OnBoard n b)
-    (h : regular z (rel s b) (sub (rel s q) (rel s b)) = true) :
-    Safe n s (z-1) q b := by
-  simp [regular,sm] at h
-  refine ⟨on,?_,?_,?_,?_,?_,?_,?_⟩ <;> (try simp [sm]) <;> omega
 
 end KQKLab.Launch

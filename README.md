@@ -14,7 +14,13 @@ is won within that time. For n=8 the answer is 10, not 9.
   local proof, not a submission to or acceptance by any platform.
 - `reference/oeis-a225551.txt` is the **original open problem**, including its unfinished
   ending. No file under `reference` is compiled or imported. The solver is entirely
-  in `src/*.lean`. The two reference logs are examples, not trusted results.
+  in `src/*.lean`. The reference logs are examples, not trusted results.
+
+## Compact edition (v1.1.0)
+
+The Lean sources total **493,996 bytes across 144 modules**, including the independent statement audit. A clean rebuild with Lean 4.33.1 passed all 144 modules and all 15 signature and axiom checks. See the [rebuild receipt](reference/lite-verified.json), [exact theorem](reference/NXCheck.log), and [statement alignment](reference/StatementAudit.log). The statistics in [light.json](reference/light.json) describe the unpruned Lite precursor; [checks.json](reference/checks.json) refers to the original build.
+
+Large certificate data is regenerated from the chess rules or shared using symmetry. The small custom term elaborators in [JXEdgeData](src/JXEdgeData.lean) and [FXData](src/FXData.lean) emit numeral trees; the Lean kernel checks the certificate obligations. Six unused modules were removed; helpers still needed by retained declarations are preserved. The source totals are for a multi-module package, not a Left to Solve submission. The [original v1.0.0](https://github.com/felayerlatos/kqk-a225551/releases/tag/v1.0.0) remains available.
 
 ## Replay from source
 
@@ -22,14 +28,7 @@ Use Python 3.11+, Lean **4.33.1**, and the Mathlib revision in `lake-manifest.js
 The archive contains no compiled project objects. Unpack it before running.
 Keep line endings unchanged. No model, GPU, chess database or workbench is needed.
 
-With an existing project that has **the same Lake lock and built packages**:
-
-```powershell
-# Example on the workstation. Run from the unpacked A225551 directory.
-py -3.13 -X utf8 -I -B verify.py --formal 'C:\path\to\pinned-lean-project'
-```
-
-On a different machine with Python, Git and Elan, obtain the dependencies in the unpacked
+With Python, Git and Elan, obtain the dependencies in the unpacked
 directory first. The dependency download needs network access. Use the pinned
 manifest, **not** an update to a newer Mathlib. For example:
 
@@ -41,7 +40,8 @@ python3 -I -B verify.py
 An installed Lean can be selected explicitly using `--lean PATH`. To keep logs at a chosen
 location, supply a **new** directory with `--build PATH`. The default is a unique
 temporary directory; each invocation is a completely new build, one module at a time.
-Allow tens of minutes and ample RAM for the finite-board kernel checks, depending on the
+Use `--threads 6` for up to six Lean threads per module (finite-board checks
+are capped at three to control peak memory). Allow tens of minutes and ample RAM for the finite-board kernel checks, depending on the
 hardware. `--check-files` checks bytes and statement alignment only, not the proof.
 `--fresh` additionally asks Lean's bundled `leanchecker` to replay the constants reachable
 from `NXCheck` into an empty environment; it is **the same kernel**, not a second prover.
@@ -56,6 +56,10 @@ For a manual audit, the command per module from `src` is
 The crucial outputs are `NXCheck.log` and `StatementAudit.log`. The only permitted
 axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
+## AI use and contributions
+
+GPT-6.3 Astra (Persistent Mode) produced the main mathematical proof and Lean formalization. Dexiu Zhang initiated and directed the project and does not claim mathematical credit for the proof. Zero (Dots), GPT-6.2 Astra, GPT-6.2 Sol, and Neon contributed to early exploration or verification. The proof has passed local Lean kernel checks and has not been accepted by Left to Solve.
+
 ## Credits and scope
 
 The problem is credited to Sudharsan Rajendiran. The formal problem text and rules
@@ -64,24 +68,13 @@ are adapted from [Left to Solve](https://github.com/lefttosolve2/open-math-agent
 See [NOTICE](third_party/open-math-agents/NOTICE) and [LICENSE](third_party/open-math-agents/LICENSE)
 for the upstream material. `SolRules` narrows imports; `WValue` retains the supremum.
 The six foundation modules reuse local KQK-A225551 work. The proof and the checks
-were assembled in MathWorkbench. This release contains
+were assembled in MathWorkbench. This directory is for local review. It contains
 neither the exploratory assistants' transcripts nor the numerical search tools;
 none of those are assumptions of the proof.
-
-The new proof and verification code in this release are licensed under
-[Apache License 2.0](LICENSE). Upstream notices are retained in [NOTICE](NOTICE)
-and [the bundled upstream notices](third_party/open-math-agents/NOTICE).
-
-### Contribution record
-
-- Project and research direction: Dexiu Zhang.
-- Main proof and Lean formalization: GPT-6.3 Astra (Persistent Mode).
-- Ideas and research methods: Zero (Dots), GPT-6.3 Astra (exploratory work), and Dexiu Zhang.
-- Earlier exploration and verification: Zero (Dots), GPT-6.2 Astra, GPT-6.2 Sol, Neon, and Dexiu Zhang.
 
 ## 中文速读
 
 本包是本机证明的源码版。先看 [总装定理](src/A225551.lean) 中的 `allStarts`（对所有合法初局）、
 `sharp`（明确给出最慢初局）和 `greatest`（最大值真的取到）。`on75` 还证明具体一盘的最短杀恰为 110 白着。
-复核时在解压后的目录执行上面的 PowerShell 命令。看 `verified.json`，不要把原题文本中的占位当成证明，
+复核时在解压后的目录按上面的步骤执行 `verify.py`。看 `verified.json`，不要把原题文本中的占位当成证明，
 也不要把仅核对哈希的输出当成重新运行了 Lean。原项目不必改动。

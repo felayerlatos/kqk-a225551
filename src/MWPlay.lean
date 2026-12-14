@@ -1,10 +1,8 @@
 import MWDistance
 import MWLocal
-import MWBridgeSpec
 
 open OMA.S_oeis_a225551 OMA.S_oeis_a225551.Shared
 open KCentral (Pt sm Far depth placed nextStart black)
-open KQKLab.Cold (Safe Pair InCold)
 open KQKLab.Local
 namespace KQKLab.Play
 set_option maxHeartbeats 450000
@@ -72,42 +70,5 @@ theorem hotClock {G : Policy} (proof : Certified G)
     obtain ⟨nc,good⟩ := all u legal
     exact ih (nextStart st mv legal nc) (by omega) (by omega) (res.resolve_left nc) good
 
-theorem enter {G : Policy} (proof : Certified G)
-    {n s m z : ℕ} {W q b : Pt} (big : 9 ≤ n ∧ 2*s ≤ n ∧ n ≤ 2*s+1)
-    (safe : Safe n s z q b) (ray : ¬DefenseLine q b)
-    (inner : depth n 1 b) (fine : Far W b) (ne : W≠q)
-    (u1 : W.1≤(m:ℤ)) (u2 : W.2≤(m:ℤ))
-    (low : 2*(s:ℤ)-1 ≤ sm W) (high : sm W ≤ 2*(s:ℤ)) :
-    ∃ v, BMove n W q b v ∧ (v=q ∨ At G s ((m:ℤ)-s+z+3) W q v) := by
-  let U : Pt := (W.1-s,W.2-s)
-  let V : Pt := (b.1-s,b.2-s)
-  have a : Crossing ((m:ℤ)-s) z U V (sub q b) := by
-    obtain ⟨_,l,r,x,y,i,j,zero⟩ := safe
-    unfold sm at l r low high
-    unfold Crossing
-    refine ⟨by omega,by omega,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
-    · simp [U];omega
-    · simp [U];omega
-    · simp [sm,U];omega
-    · simp [sm,U];omega
-    · simp [sm,V];omega
-    · simp [sm,V];omega
-    · simp [V];omega
-    · simp [V];omega
-    · simp [V];omega
-    · simp [V];omega
-    · intro hz
-      obtain ⟨rfl,d⟩ := zero (by omega)
-      simp [V,Prod.ext_iff] at d ⊢;omega
-    · simp [Far,U,V] at fine ⊢;omega
-    · simp [DefenseLine] at ray ⊢;omega
-    · simp [Prod.ext_iff,sub,U,V] at ne ⊢;omega
-  apply transport inner
-  have s1 : plus U V=sum s W b := by simp [plus,U,V,sum,Prod.ext_iff];omega
-  have s2 : sub U V=sub W b := by simp [sub,U,V]
-  rw [←s1,←s2]
-  exact proof.2.1 _ _ _ _ _ a
-
 #print axioms hotClock
-#print axioms enter
 end KQKLab.Play
