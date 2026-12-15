@@ -4,6 +4,7 @@
 2n − 3 − ⌊n/2⌋ White moves.** In fact every legal starting position in this formulation
 is won within that time. For n=8 the answer is 10, not 9.
 
+- [Illustrated proof walkthrough](https://github.com/felayerlatos/zerogate/blob/main/showcase/workbench/A225551-reader.en.md) (English).
 - [Problem and conventions](https://lefttosolve.com/p/oeis-a225551), [OEIS](https://oeis.org/A225551).
   Coordinates start at zero. White is to move; the initial Black king is not in check.
   Stalemate is not a win. Capturing the queen is a draw.
