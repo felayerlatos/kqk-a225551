@@ -5,6 +5,7 @@
 is won within that time. For n=8 the answer is 10, not 9.
 
 - [Illustrated proof walkthrough](https://github.com/felayerlatos/zerogate/blob/main/showcase/workbench/A225551-reader.en.md) (English).
+- [Stronger theorem: restricting the White king](extensions/inset/README.md). Starting at least d squares from every edge reduces the worst-case mate time by exactly d (n ≥ 9, 2d < n).
 - [Problem and conventions](https://lefttosolve.com/p/oeis-a225551), [OEIS](https://oeis.org/A225551).
   Coordinates start at zero. White is to move; the initial Black king is not in check.
   Stalemate is not a win. Capturing the queen is a draw.

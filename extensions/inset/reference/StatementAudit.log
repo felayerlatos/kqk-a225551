@@ -1,0 +1,18 @@
+OriginalSpec.sameRules :
+  OriginalSpec.OnBoard = OMA.S_oeis_a225551.OnBoard ∧
+    OriginalSpec.KAdj = OMA.S_oeis_a225551.KAdj ∧
+      OriginalSpec.dirs = OMA.S_oeis_a225551.dirs ∧
+        OriginalSpec.Slide = OMA.S_oeis_a225551.Slide ∧
+          OriginalSpec.Reach = OMA.S_oeis_a225551.Reach ∧
+            OriginalSpec.Attacked = OMA.S_oeis_a225551.Attacked ∧
+              OriginalSpec.BMove = OMA.S_oeis_a225551.BMove ∧
+                OriginalSpec.WMove = OMA.S_oeis_a225551.WMove ∧ OriginalSpec.Start = OMA.S_oeis_a225551.Start
+'OriginalSpec.sameRules' depends on axioms: [propext]
+OriginalSpec.sameWin : OriginalSpec.Win = OMA.S_oeis_a225551.Win
+'OriginalSpec.sameWin' depends on axioms: [propext, Quot.sound]
+OriginalSpec.sameValue : OriginalSpec.a = OMA.S_oeis_a225551.a
+'OriginalSpec.sameValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+OriginalSpec.main (n : ℕ) : 8 < n → ↑(OriginalSpec.a n) = 2 * ↑n - 3 - ↑(n / 2)
+'OriginalSpec.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+OMA.solution (n : ℕ) : 8 < n → ↑(OMA.S_oeis_a225551.a n) = 2 * ↑n - 3 - ↑(n / 2)
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]

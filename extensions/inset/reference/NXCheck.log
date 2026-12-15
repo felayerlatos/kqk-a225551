@@ -1,0 +1,29 @@
+KQKLab.Matrix.boundary : a 8 = 10
+'KQKLab.Matrix.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+KQKLab.Matrix.solved {n : ℕ} (lo : 9 ≤ n) (hi : n ≤ 17) :
+  a n = 2 * n - 3 - n / 2 ∧
+    (∀ (W Q B : ℤ × ℤ), Start n W Q B → Win n (2 * n - 3 - n / 2) W Q B) ∧
+      ¬Win n (2 * n - 4 - n / 2) (0, 0) (1, 0) (KQKLab.Matrix.middle n)
+'KQKLab.Matrix.solved' depends on axioms: [propext, Classical.choice, Quot.sound]
+KQKLab.Result.summitGame {n s : ℕ} (big : 8 ≤ s ∧ 2 * s ≤ n ∧ n ≤ 2 * s + 1) :
+  Start n (0, 0) (0, 2 * ↑s - 1) (↑s + 1, ↑s + 1) ∧
+    (∃ k, Win n k (0, 0) (0, 2 * ↑s - 1) (↑s + 1, ↑s + 1)) ∧
+      ¬Win n (2 * n - 4 - s) (0, 0) (0, 2 * ↑s - 1) (↑s + 1, ↑s + 1)
+'KQKLab.Result.summitGame' depends on axioms: [propext, Classical.choice, Quot.sound]
+KQKLab.Push.force {n : ℕ} (hn : 18 ≤ n) (w q b : KCentral.Pt) (st : Start n w q b) : Win n (2 * n - 3 - n / 2) w q b
+'KQKLab.Push.force' depends on axioms: [propext, Classical.choice, Quot.sound]
+KQKLab.Result.allStarts (n : ℕ) (lo : 8 < n) (w q b : KCentral.Pt) (s : Start n w q b) : Win n (2 * n - 3 - n / 2) w q b
+'KQKLab.Result.allStarts' depends on axioms: [propext, Classical.choice, Quot.sound]
+KQKLab.Result.sharp (n : ℕ) (lo : 8 < n) :
+  Start n (0, 0) (rootQueen n) (KQKLab.Matrix.middle n) ∧
+    IsLeast {k | Win n k (0, 0) (rootQueen n) (KQKLab.Matrix.middle n)} (2 * n - 3 - n / 2)
+'KQKLab.Result.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+KQKLab.Result.greatest (n : ℕ) (lo : 8 < n) :
+  IsGreatest {k | ∃ wk q bk, Start n wk q bk ∧ IsLeast {j | Win n j wk q bk} k} (2 * n - 3 - n / 2)
+'KQKLab.Result.greatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+KQKLab.Result.diameter (n : ℕ) (lo : 8 < n) : a n = 2 * n - 3 - n / 2
+'KQKLab.Result.diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+KQKLab.Result.on75 : a 75 = 110 ∧ IsLeast {k | Win 75 k (0, 0) (0, 73) (38, 38)} 110
+'KQKLab.Result.on75' depends on axioms: [propext, Classical.choice, Quot.sound]
+OMA.S_oeis_a225551.main (n : ℕ) : 8 < n → ↑(OMA.S_oeis_a225551.a n) = 2 * ↑n - 3 - ↑(n / 2)
+'OMA.S_oeis_a225551.main' depends on axioms: [propext, Classical.choice, Quot.sound]

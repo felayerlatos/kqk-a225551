@@ -1,0 +1,22 @@
+KQKLab.Inner.different : IsGreatest (fixedTimes 9 (0, 0)) 11 ∧ IsGreatest (fixedTimes 9 (2, 0)) 10
+'KQKLab.Inner.different' depends on axioms: [propext, Classical.choice, Quot.sound]
+KQKLab.Inner.profile {n d : ℕ} (lo : 9 ≤ n) (room : 2 * d < n) : Law n d
+'KQKLab.Inner.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+KQKLab.Inner.atCorner {n d : ℕ} (lo : 9 ≤ n) (room : 2 * d < n) :
+  ∃ q b, Start n (↑d, ↑d) q b ∧ IsLeast {i | Win n i (↑d, ↑d) q b} (2 * n - 3 - n / 2 - d)
+'KQKLab.Inner.atCorner' depends on axioms: [propext, Classical.choice, Quot.sound]
+KQKLab.Inner.greatestDepth {n d : ℕ} (lo : 9 ≤ n) (room : 2 * d < n) : IsGreatest (times n d) (2 * n - 3 - n / 2 - d)
+'KQKLab.Inner.greatestDepth' depends on axioms: [propext, Classical.choice, Quot.sound]
+KQKLab.Inner.savesExactly {n d : ℕ} (lo : 9 ≤ n) (room : 2 * d < n) : worst n d + d = a n
+'KQKLab.Inner.savesExactly' depends on axioms: [propext, Classical.choice, Quot.sound]
+KQKLab.Inner.extremalEdge {n : ℕ} {w q b : KCentral.Pt} (lo : 9 ≤ n) (st : Start n w q b)
+  (long : IsLeast {i | Win n i w q b} (a n)) : w.1 = 0 ∨ w.2 = 0 ∨ w.1 = ↑n - 1 ∨ w.2 = ↑n - 1
+'KQKLab.Inner.extremalEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+KQKLab.Inner.centerGame {n s : ℕ} (big : 8 ≤ s) (odd : n = 2 * s + 1) :
+  Start n (↑s, ↑s) (↑s - 3, ↑s - 3) (↑s + 2, ↑s + 1) ∧ ¬Win n (2 * s - 2) (↑s, ↑s) (↑s - 3, ↑s - 3) (↑s + 2, ↑s + 1)
+'KQKLab.Inner.centerGame' depends on axioms: [propext, Classical.choice, Quot.sound]
+KQKLab.Inner.middle75 :
+  worst 75 37 = 73 ∧ Start 75 (37, 37) (34, 34) (39, 38) ∧ IsLeast {i | Win 75 i (37, 37) (34, 34) (39, 38)} 73
+'KQKLab.Inner.middle75' depends on axioms: [propext, Classical.choice, Quot.sound]
+KQKLab.Inner.allSizes (n : ℕ) : a n = valueAt n ∧ ∀ (w q b : ℤ × ℤ), Start n w q b → Win n (valueAt n) w q b
+'KQKLab.Inner.allSizes' depends on axioms: [propext, Classical.choice, Quot.sound]
